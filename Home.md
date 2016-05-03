@@ -24,4 +24,5 @@ jRuby should have the following ENV variable set: `_JAVA_OPTIONS=-Xms1152m -Xmx1
 ## Other Topics
 
 * [[Writing Drivers]]
+* [[API]]
 * [[Resiliency Strategy|High Availability]]
