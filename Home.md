@@ -1,4 +1,8 @@
 Welcome to the engine wiki!
 
-* [[HA Control Design|High Availability]]
+
+## Other Topics
+
 * [[Writing Drivers]]
+* [[Resiliency Strategy|High Availability]]
+
