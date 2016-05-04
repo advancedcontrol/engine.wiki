@@ -1,9 +1,31 @@
 ## Overview
 
-### Generating Modules
+### Generating Modules / Drivers
 
 1. run `rails g module Module/Scope/AndName`
 2. This creates a file: `app/modules/module/scope/and_name.rb`
+
+
+### How Drivers Work
+
+Drivers are ruby classes that define device protocols. They are used to communicate with and track state of a device or service and make the functions available through a common interface.
+
+A device, in Engine, is an instance of a driver, paired with an IP address or URI. Engine manages the connection and performs the IO.
+
+Drivers can request data to be sent to the endpoint it is communicating with. Metadata is provided with each request that describes the expected behaviour of the device being communicated with.
+This metadata indicates whether a request should block until a response is received, timeouts, how many times it can be retired before giving up, how many responses can be ignored from the endpoint etc
+
+Engine queues requests so that you can write code that is easy to reason with
+For example, controlling a projector from a logic module:
+
+```ruby
+projector = system[:Projector]
+if projector.power? do |state|
+    projector.power On if state == Off
+    projector.switch_to :hdmi
+    projector.volume 60
+end
+``` 
 
 
 ## Further Reading
