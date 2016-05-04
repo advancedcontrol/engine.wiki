@@ -1,5 +1,7 @@
 Drivers the system can access are represented by database entries. To simplify the creation of these entries available drivers can be scanned for and made available as a searchable list.
 
+You can click scan from the backoffice UI or directly run `bundle exec rake discover:drivers`
+
 ![image](https://cloud.githubusercontent.com/assets/368013/15009704/5d76706e-122b-11e6-8f8d-16fa3d39c85c.png)
 
 Metadata used to describe the drivers and simplify this process, is defined as part of the driver. For Example:
@@ -24,6 +26,7 @@ end
 ```
 
 The discovery methods are made available to the driver by the line `include ::Orchestrator::Constants`
+Without any discovery methods the driver is listed by its class name.
 
 ## Discovery Method Descriptions
 
