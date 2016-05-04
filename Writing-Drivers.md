@@ -5,6 +5,30 @@
 1. run `rails g module Module/Scope/AndName`
 2. This creates a file: `app/modules/module/scope/and_name.rb`
 
+Running the commands above will generate:
+
+```ruby
+module Module; end
+module Module::Scope; end
+
+class Module::Scope::AndName
+    include ::Orchestrator::Constants  # On, Off and other useful constants
+    include ::Orchestrator::Transcoder # binary, hex and string helper methods
+    # For stream tokenization use ::UV::BufferedTokenizer or ::UV::AbstractTokenizer
+
+    def on_load
+        # module has been started
+    end
+    
+    def on_unload
+        # module has been stopped
+    end
+    
+    # Called when class updated at runtime
+    def on_update
+    end
+end
+```
 
 ### How Drivers Work
 
@@ -20,13 +44,14 @@ For example, controlling a projector from a logic module:
 
 ```ruby
 projector = system[:Projector]
-if projector.power? do |state|
-    projector.power On if state == Off
+if projector.power? do
+    projector.power On if projector[:power] == Off
     projector.switch_to :hdmi
     projector.volume 60
 end
 ``` 
 
+All public functions will be exposed to both external UI and logic modules except for callbacks like `on_load` or `received`.
 
 ## Further Reading
 
@@ -36,4 +61,4 @@ end
 * [[Logic Modules]]
 * [[Utilities and Helpers]]
 * [[Response Tokenisation]]
-* [[Advanced Topics]]
+* [[Advanced Topics]] - security, key words etc
