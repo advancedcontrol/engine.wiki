@@ -40,6 +40,7 @@ Drivers can request data to be sent to the endpoint it is communicating with. Me
 This metadata indicates whether a request should block until a response is received, timeouts, how many times it can be retired before giving up, how many responses can be ignored from the endpoint etc
 
 Engine queues requests so that you can write code that is easy to reason with
+
 For example, controlling a projector from a logic module:
 
 ```ruby
