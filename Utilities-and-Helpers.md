@@ -35,7 +35,7 @@ include ::Orchestrator::Transcoder
 
 ### Telnet
 
-Implements the telnet standard so that it is easy to communicate with devices that implement control codes or require negotiation.
+Implements the [telnet standard](https://en.wikipedia.org/wiki/Telnet) so that it is easy to communicate with devices that implement control codes or require negotiation.
 
 ```ruby
 require 'protocols/telnet'
