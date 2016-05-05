@@ -3,7 +3,7 @@
 1. Wait for a complete response before processing
 2. Want to process only one response at a time
 
-Whilst this might seem to occur naturally most of the time, network contention, network errors and high data rates will eventually trip you up. CBus is one system where I often see back to back messages returned in a single IO read.
+Whilst this might seem to occur naturally most of the time, network contention, network errors and high data rates will eventually trip you up. CBus is one system where I've often see back to back messages returned in a single IO read.
 
 Engine ships with two tokenisers to help you break up the incoming data. The default buffered tokeniser and the more advanced abstract tokeniser.
 
@@ -43,7 +43,44 @@ Would have the following result:
 
 ## Abstract Tokeniser
 
+The primary use case for this tokeniser is variable length messages, where length can be determined by the message contents. (commonly a length field in the header)
 
+Usage:
+
+```ruby
+class Samsung::Displays::MdSeries
+    tokenize indicator: "\xAA", callback: :check_length
+
+    # Called by the Abstract Tokenizer
+    def check_length(byte_str)
+        response = str_to_array(byte_str)
+        return false if response.length <= 3
+
+        # data length byte + (header + checksum) == message length
+        len = response[2] + 4
+
+        if response.length >= len
+            # return the length of this message (any excess will be buffered)
+            return len
+        else
+            # false if the complete message hasn't arrived yet
+            return false
+        end
+    end
+end
+```
+
+Options:
+
+| Option | Description |
+| :---         |     :---     |
+| callback | callable code, proc, lambda, method etc that will return an integer or false |
+| indicator | sequence to detect the start of a message (string or regex) |
+| size_limit | prevents buffering from using all your memory if the end of a message is never detected |
+| encoding | defaults to ASCII-8BIT to avoid invalid characters when dealing with binary data |
+
+
+## Further Reading
 
 For a detailed overview of what these tokenisers are capable of, it is probably worth looking at their tests.
 
