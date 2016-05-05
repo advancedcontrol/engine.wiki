@@ -4,7 +4,7 @@ You can click scan from the backoffice UI or directly run `bundle exec rake disc
 
 ![image](https://cloud.githubusercontent.com/assets/368013/15009704/5d76706e-122b-11e6-8f8d-16fa3d39c85c.png)
 
-Metadata used to describe the drivers and simplify this process, is defined as part of the driver. For Example:
+Metadata used to describe the drivers, is defined as part of the driver. For Example:
 
 ```ruby
 class Clipsal::CBus
