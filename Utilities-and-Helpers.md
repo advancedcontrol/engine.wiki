@@ -85,7 +85,6 @@ class HttpClient
     # Hook into HTTP request via middleware
     # All requests will be sent with OAuth
     # =====================================
-
     def on_load
         on_update
     end
@@ -99,13 +98,10 @@ class HttpClient
         update_middleware
     end
 
-    def connected
-        update_middleware
-    end
-
     protected
 
     def update_middleware
+        # middleware is service helper function
         mid = middleware
         mid.clear
         mid << @oauth
