@@ -53,8 +53,9 @@ class Samsung::Displays::MdSeries
 
     # Called by the Abstract Tokenizer
     def check_length(byte_str)
+        # Check for minimum length
+        return false if byte_str.bytesize <= 3
         response = str_to_array(byte_str)
-        return false if response.length <= 3
 
         # data length byte + (header + checksum) == message length
         len = response[2] + 4
