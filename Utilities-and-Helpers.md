@@ -29,3 +29,87 @@ include ::Orchestrator::Transcoder
 | byte_to_hex(data) | returns an ascii string | accepts binary strings or arrays of bytes |
 | str_to_array(data) | returns an array of bytes | accepts strings |
 | array_to_str(data) | returns a binary string | accepts array of bytes |
+
+
+## Protocols
+
+### Telnet
+
+Implements the telnet standard so that it is easy to communicate with devices that implement control codes or require negotiation.
+
+```ruby
+require 'protocols/telnet'
+
+class TelnetClient
+    def on_load
+        new_telnet_client
+
+        # Telnet client returns only relevant data for buffering
+        config before_buffering: proc { |data|
+            @telnet.buffer data
+        }
+    end
+
+    def disconnected
+        # Ensures the buffer is cleared
+        new_telnet_client
+    end
+
+
+    def some_request
+        # Telnet deals with end of line characters
+        # (may have been negotiated on initial connection)
+        send @telnet.prepare('some request')
+    end
+
+    protected
+
+    def new_telnet_client
+        # Telnet client needs access to IO stream
+        @telnet = Protocols::Telnet.new do |data|
+            send data
+        end
+    end
+end
+```
+
+### OAuth
+
+For secure delegated access to services that implement it see [wikipedia for details](https://en.wikipedia.org/wiki/OAuth)
+
+```ruby
+require 'protocols/oauth'
+
+class HttpClient
+    # =====================================
+    # Hook into HTTP request via middleware
+    # All requests will be sent with OAuth
+    # =====================================
+
+    def on_load
+        on_update
+    end
+    
+    def on_update
+        @oauth = Protocols::OAuth.new({
+            key:    setting(:consumer_key),
+            secret: setting(:consumer_secret),
+            site:   remote_address  # service helper function
+        })
+        update_middleware
+    end
+
+    def connected
+        update_middleware
+    end
+
+    protected
+
+    def update_middleware
+        mid = middleware
+        mid.clear
+        mid << @oauth
+    end
+end
+```
+
