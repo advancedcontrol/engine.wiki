@@ -31,8 +31,9 @@ Options:
 
 Example:
 
-`tokenize indicator: "\x02", delimiter: "\x03"` and data: `"yu\x03\x02hello\x03\x02world\x03\x02how"`
+`tokenize indicator: "\x02", delimiter: "\x03"`
 
+and data: `"yu\x03\x02hello\x03\x02world\x03\x02how"`
 Would have the following result:
 
 * `yu\x03` would be discarded
