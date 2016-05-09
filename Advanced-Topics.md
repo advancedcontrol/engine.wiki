@@ -1,6 +1,6 @@
 ## Inter-driver communication
 
-Engine guarantees that only a single thread will access driver code at any point in time. During normal use.
+Engine guarantees that only a single thread will access driver code at any point in time.
 So communication between driver instances is proxied and scheduled to ensure serial access. Furthermore the driver in question might not even be running on the same server.
 
 Because of this, all calls are asynchronous and always return a promise which allows you to access the return value of the function call or catch any errors that might have occurred (error catching is optional and the error will be logged).
