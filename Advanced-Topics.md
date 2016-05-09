@@ -137,5 +137,6 @@ can_access? :method_name, user
 
 NOTE:: the current user is maintained across asynchronous function calls.
 
-i.e. Browser (user: Bob) -> LogicModule.do_something_weird -> Display.reset_to_factory_new
+i.e. `Browser (user: Bob) -> LogicModule.do_something_weird -> Display.reset_to_factory_new`
+
 If Bob is a regular user and the `reset_to_factory_new` function is protected then `reset_to_factory_new` will not be executed.
