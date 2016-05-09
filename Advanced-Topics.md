@@ -34,12 +34,90 @@ end
 
 If you want to communicate with a driver in another system you need to know the system id or system name of that system.
 
-* `systems('sys_1-10A')[:Display]`
-* `lookup_system('Ant Building - Room 213')[:Display]` (not recommended as it is slower and the name can be changed)
+* By ID: `systems('sys_1-10A')[:Display]`
+* By Name: `lookup_system('Ant Building - Room 213')[:Display]` (not recommended as it is slower and the name can be changed)
 
 
 ## Logging
 
+The `logger` is automatically mixed into all driver classes and has the usual logger levels:
+* `debug`: use debug often for verbose output - not saved to log files by default
+* `info`: anything you are interested in seeing in the log file
+* `warn`: something might be wrong, possibly worth investigation.
+* `error`: something went wrong, definitely worth investigation
+* `fatal`: something that should never go wrong, went wrong. Requires immediate investigation / resolution
 
+If text being passed to the logger requires some string manipulation or other processor intensive operation, it is probably worth performing this work in a [block](http://www.eriktrautman.com/posts/ruby-explained-blocks-procs-and-lambdas-aka-closures) in case the result is not needed - this is often the case with debug statements as they are mostly discarded.
+
+```ruby
+    def received(data, resolve, command)
+        logger.debug {
+            cmd = "Device sent 0x#{byte_to_hex(data)}"
+            cmd << " for command #{command[:name]}" if command
+            cmd # return the text to be displayed if we are debugging
+        }
+    end
+```
+
+There is also a handy helper method for formatting errors:
+
+```ruby
+begin
+    raise 'whoa!'
+rescue => e
+    logger.print_error e, 'optional additional description of error'
+end
+```
 
 ## Security
+
+Authentication is mandatory and authenticated users have access to all systems and drivers within. They can't edit settings or change anything however by they can, by default, access all function defined in drivers. This is mostly via the websocket API.
+
+A global callback can be defined to check if a user should be able to access a system:
+
+In a Rails [initialiser](http://guides.rubyonrails.org/configuring.html#using-initializer-files):
+```ruby
+# Returning true means access should be granted
+Rails.application.config.check_access = proc { |system_id, user|
+    if system_id == 'sys-nuclear-warheads'
+        user.sys_admin ? true : false
+    else
+        true
+    end
+}
+```
+
+All drivers have a helper method for accessing the user details:
+
+```ruby
+def some_method_in_driver
+    user = current_user
+    if user.nil?
+        # Method was invoked internally - timer, onload callback etc
+    else
+        logger.info "Method called by user #{user.email} (#{user.id})"
+    end
+end
+```
+
+You can also protect methods using a filter:
+
+```ruby
+class Some::Device::Driver
+    # By default both Tech Support and Admin users have access to these methods
+    protect_methods :method_1, :method_2
+
+    # if you provide a block then it can be used to decide if a user should have access
+    protect_methods :method_1, :method_2 do |user|
+        user.sys_admin
+    end
+
+    def method_1; end
+    def method_2; end
+end
+```
+
+NOTE:: the current user is maintained across asynchronous function calls.
+
+i.e. Browser (user: Bob) -> LogicModule.do_something_weird -> Display.reset_to_factory_new
+If Bob is not a system admin and the reset_to_factory_new function is protected then reset_to_factory_new will not be executed.
