@@ -14,7 +14,6 @@ module Module::Scope; end
 class Module::Scope::AndName
     include ::Orchestrator::Constants  # On, Off and other useful constants
     include ::Orchestrator::Transcoder # binary, hex and string helper methods
-    # For stream tokenization use ::UV::BufferedTokenizer or ::UV::AbstractTokenizer
 
     def on_load
         # module has been started
