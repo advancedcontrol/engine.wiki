@@ -24,6 +24,12 @@ So to access the samsung display from the Room Logic you would perform the follo
 * `system.get_implicit(:Display_1)`
 * `system[:Display]` (shortcut for the first index)
 
+It is also possible to send a request to all modules of a type in a system. For instance turning off all the displays:
+
+```ruby
+system.all(:Display).power Off
+```
+
 To get the result of a request we use the returned [promise](http://documentup.com/kriskowal/q/)
 
 ```ruby
@@ -101,7 +107,7 @@ def some_method_in_driver
 end
 ```
 
-You can also protect methods using `protect_method`. If any filter returns true, access is granted.
+You can also protect methods using `protect_method`. The last protect_method call for any function is the one that will be used.
 
 ```ruby
 class Some::Device::Driver
