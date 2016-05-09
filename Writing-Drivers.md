@@ -17,14 +17,16 @@ class Module::Scope::AndName
 
     def on_load
         # module has been started
+        on_update
     end
     
     def on_unload
         # module has been stopped
     end
     
-    # Called when class updated at runtime
     def on_update
+        # Called when class updated at runtime
+        # or configuration relating to this module has changed (settings etc)
     end
 end
 ```
