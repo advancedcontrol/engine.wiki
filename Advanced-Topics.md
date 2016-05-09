@@ -111,6 +111,8 @@ You can also protect methods using `protect_method`. The last protect_method cal
 
 ```ruby
 class Some::Device::Driver
+    include ::Orchestrator::Security
+
     # By default both Tech Support and Admin users have access to these methods
     # Regular users will be rejected
     protect_method :method_1, :method_2
@@ -123,6 +125,14 @@ class Some::Device::Driver
     def method_1; end
     def method_2; end
 end
+```
+
+you can also check if a user has access to a method
+
+```ruby
+can_access? :method_name
+# by default it checks against the current user, this can be overridden
+can_access? :method_name, user
 ```
 
 NOTE:: the current user is maintained across asynchronous function calls.
