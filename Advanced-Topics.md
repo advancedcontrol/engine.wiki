@@ -82,6 +82,7 @@ Rails.application.config.check_access = proc { |system_id, user|
     if system_id == 'sys-nuclear-warheads'
         user.sys_admin ? true : false
     else
+        # We only want to block access to the warheads
         true
     end
 }
