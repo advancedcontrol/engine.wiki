@@ -78,7 +78,7 @@ A global callback can be defined to check if a user should be able to access a s
 In a Rails [initialiser](http://guides.rubyonrails.org/configuring.html#using-initializer-files):
 ```ruby
 # Returning true means access should be granted
-Rails.application.config.check_access = proc { |system_id, user|
+Rails.application.config.orchestrator.check_access = proc { |system_id, user|
     if system_id == 'sys-nuclear-warheads'
         user.sys_admin ? true : false
     else
