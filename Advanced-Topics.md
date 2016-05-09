@@ -9,13 +9,13 @@ Driver instances are grouped by Systems that provide metadata on how to access t
 
 i.e A system may be defined with some drivers as follows:
 
-| Driver | Generic Name | Other details |
-| :---         |     :---     |          :--- |
-| NEC Display | Display |  |
-| Samsung Display | Display |  |
-| Room Logic | Room |  |
-| CBus Lights | Lights |  |
-| GlobalCache Relays | Blinds | if blinds are being controlled via relay |
+| Driver | Generic Name | 
+| :---         |     :---     | 
+| NEC Display | Display |  
+| Samsung Display | Display |  
+| Room Logic | Room |  
+| CBus Lights | Lights |  
+| GlobalCache Relays | Blinds |
 
 NOTE:: Devices are not aware of the systems they are in. Only logic modules have this information.
 
@@ -100,16 +100,17 @@ def some_method_in_driver
 end
 ```
 
-You can also protect methods using a filter:
+You can also protect methods using `protect_method`. If any filter returns true, access is granted.
 
 ```ruby
 class Some::Device::Driver
     # By default both Tech Support and Admin users have access to these methods
-    protect_methods :method_1, :method_2
+    # Regular users will be rejected
+    protect_method :method_1, :method_2
 
     # if you provide a block then it can be used to decide if a user should have access
-    protect_methods :method_1, :method_2 do |user|
-        user.sys_admin
+    protect_method :method_1, :method_2 do |user|
+        user.sys_admin || user.name == 'service account'
     end
 
     def method_1; end
@@ -120,4 +121,4 @@ end
 NOTE:: the current user is maintained across asynchronous function calls.
 
 i.e. Browser (user: Bob) -> LogicModule.do_something_weird -> Display.reset_to_factory_new
-If Bob is not a system admin and the reset_to_factory_new function is protected then reset_to_factory_new will not be executed.
+If Bob is a regular user and the `reset_to_factory_new` function is protected then `reset_to_factory_new` will not be executed.
