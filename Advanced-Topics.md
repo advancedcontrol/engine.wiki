@@ -111,7 +111,7 @@ class Some::Device::Driver
 
     # if you provide a block then it can be used to decide if a user should have access
     protect_method :method_1, :method_2 do |user|
-        user.sys_admin || user.name == 'service account'
+        user.sys_admin || user.name == 'service account' || check_room_bookings(user)
     end
 
     def method_1; end
