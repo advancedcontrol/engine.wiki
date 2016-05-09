@@ -95,6 +95,7 @@ Sometimes a query might be made for control flow purposes so it is often useful 
 # A best practice query function
 def power?(opts = {}, &block)
     opts[:emit] = block if block_given?
+    opts[:name] = :power_query
     send('power_query', opts)
 end
 
