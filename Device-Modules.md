@@ -102,8 +102,8 @@ end
 def poll
     power? priority: 0 do
         if self[:power] == On
-            input?
-            volume?
+            input? priority: 0
+            volume? priority: 0
         end
     end
 end
