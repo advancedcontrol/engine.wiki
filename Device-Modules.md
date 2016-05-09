@@ -111,3 +111,43 @@ end
 
 ```
 
+Priorities are also increased on a contextual basis. This is how retries, for instance, make their way back to the front of the queue - which is what you would expect. There is a configuration option called `priority_bonus` which increases the priority of a command in the following circumstances:
+
+* Any request made when processing a response to a request
+  * If you request volume status whilst processing the switching of an input, the query will receive a bonus and jump towards the front of the queue
+* When a command fails and is retried, it also receives a bonus.
+
+NOTE:: given default values, if you send commands in the received function and then return failed so the command is retried, the commands sent will be executed before the retry. You can counter this effect by providing lower priorities in this context.
+
+
+## Helper functions
+
+| Name | Description |
+| :--- | :--- |
+| disconnect | disconnects the current connection. It does not wait to send any buffered data |
+| remote_address | returns the IP address or hostname defined in the database |
+| remote_port | returns the port number defined in the database |
+| defaults(options_hash) | allows you to set custom default options for commands |
+| config(options_hash) | allows you to set custom processing configs |
+
+For the various defaults and config options see the [command processor](https://github.com/advancedcontrol/engine/blob/master/lib/orchestrator/device/processor.rb).
+
+When you `include ::Orchestrator::Constants` some common configuration and default options are exposed in a more declarative manner.
+
+```ruby
+tokenize delimiter: "\xAA"  # See the page on Tokenisation
+delay between_sends: 200, on_receive: 100
+wait_response false
+queue_priority default: 50, bonus: 20
+clear_queue_on_disconnect!
+flush_buffer_on_disconnect!
+before_transmit :run_function
+
+def run_function(data, command)
+    # You can modify the data at the last min here (might be waiting in the queue for awhile)
+    return data
+end
+
+# For make break connections, in milliseconds
+inactivity_timeout 5000
+```
