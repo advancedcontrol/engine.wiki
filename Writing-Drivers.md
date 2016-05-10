@@ -99,9 +99,28 @@ You can access the scheduler via the `schedule` function - this returns a schedu
 
 ## Status Variables
 
-Status variables expose data for external consumption. They represent the public state of a module.
+Status variables expose data for external consumption. They represent the public state of a module and can be accessed by other modules, user interfaces and the REST API.
 
-TODO:: setting a status variable and how change detection works
+It is simple to set a status variable:
+
+```ruby
+self[:status_variable] = 'value'
+```
+
+Status variables can be any object, however they are converted to JSON when transmitted to user interfaces, so hashes, arrays, strings and numbers are the preferred datatypes.
+
+
+### Status change detection
+
+Before a status variable is changed it is compared with the previous value. If the value is different, when compared with `==`, then an update is triggered and listeners are informed.
+
+If an existing value is modified, such as adding a new entry to an array or hash, this change will not be detected automatically (and you may want to perform multiple operations before transmitting this anyway). Once the update is complete, there are two ways to trigger a change:
+
+1. Duplicate the object and re-apply it `self[:status] = self[:status].dup`
+2. Force an update
+
+# TODO:: describe forced updates
+
 
 ## Further Reading
 
