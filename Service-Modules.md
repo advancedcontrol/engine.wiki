@@ -2,7 +2,7 @@ Service modules interface with devices that communicate using the HTTP(S) protoc
 
 They are similar to [[Device Modules]] with two major differences:
 
-1. They do not have a common `received` function
+1. It's not recommended to use the common `received` function
 2. They do not have a `send` function
 
 This is because HTTP is much more contextual than many protocols. It'll often only return success whereas many custom device protocol responses can be interpreted without knowledge of the original request.
