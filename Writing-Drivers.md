@@ -97,6 +97,12 @@ You can access the scheduler via the `schedule` function - this returns a schedu
 | at | string or date time object | `schedule.at "2009-06-15T13:45:30" { some_task }` |
 | [cron](http://en.wikipedia.org/wiki/Cron) | string | `schedule.cron "0 1 * * *" { some_task }` |
 
+## Status Variables
+
+Status variables expose data for external consumption. They represent the public state of a module.
+
+TODO:: setting a status variable and how change detection works
+
 ## Further Reading
 
 * [[Driver Discovery]]
