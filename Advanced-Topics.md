@@ -75,6 +75,8 @@ end
 unsubscribe(ref)
 ```
 
+Subscriptions can be made before a driver loads or even exists.
+
 
 ## Logging
 
