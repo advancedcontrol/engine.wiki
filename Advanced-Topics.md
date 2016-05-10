@@ -59,7 +59,7 @@ You can subscribe to status variable updates so it is easy to react to changes w
 
 ```ruby
 device_index = 1
-system.subscribe(:Device, device_index, :status_variable) do |notification|
+ref = system.subscribe(:Device, device_index, :status_variable) do |notification|
     notification.value # => the current value of the status variable
 
     # Also comes with the subscription information
@@ -70,6 +70,9 @@ system.subscribe(:Device, device_index, :status_variable) do |notification|
     notification.index # => The device index
     notification.status # => the name of the status variable
 end
+
+# Then to unsubscribe, just save the reference
+unsubscribe(ref)
 ```
 
 
