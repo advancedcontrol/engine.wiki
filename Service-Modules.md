@@ -60,11 +60,11 @@ end
 
 ### Request Options
 
-| Option | Example | Effect |
-| :--- | :--- | :--- |
-|  |  |  |
-|  |  |  |
-|  |  |  |
-|  |  |  |
-|  |  |  |
-|  |  |  |
+| Option | Verbs | Example | Effect |
+| :--- | :--- | :--- | :--- |
+| query | All | `query: "me=bob&other=rain"` === `query: {me: :bob, other: :rain}` | uri**?me=bob&other=rain** |
+| body | Put, Post | `body: "data=hello&other=world"` === `body: {data: :hello, other: :world}` | when body is a string it will be sent as is. When a hash, it will be form encoded. |
+| headers | All | `headers: {Name: 'value'}` | Some headers are transformed further. See bellow |
+| file | Put, Post | `file: 'path/to/file.ext'` | Will send the file as the body |
+| keepalive | All | `keepalive: false` | Will close the connection once the request has completed |
+|  |  |  |  |
