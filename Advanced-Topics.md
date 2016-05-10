@@ -44,9 +44,33 @@ If you want to communicate with a driver in another system you need to know the 
 * By Name: `lookup_system('Ant Building - Room 213')[:Display]` (not recommended as it is slower and the name can be changed)
 
 
+When the system is booting, it is probable that some modules will not have finished loading and any attempts to communicate with them will fail. If you need to communicate with other modules in the `on_load` callback there is a helper method:
+
+```ruby
+system.load_complete do
+    # All modules are guaranteed to be loaded in this callback
+end
+```
+
+
 ### Watching Status Variables
 
-TODO:: You can subscribe to status variable updates, to local and remote changes.
+You can subscribe to status variable updates so it is easy to react to changes when they occur.
+
+```ruby
+device_index = 1
+system.subscribe(:Device, device_index, :status_variable) do |notification|
+    notification.value # => the current value of the status variable
+
+    # Also comes with the subscription information
+    notification.sys_name # => The system name
+    notification.sys_id # => The system ID this value originated from
+    notification.mod_name # => The generic module name 
+    notification.mod_id # => The module database ID
+    notification.index # => The device index
+    notification.status # => the name of the status variable
+end
+```
 
 
 ## Logging
