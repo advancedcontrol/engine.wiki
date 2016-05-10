@@ -77,7 +77,7 @@ end
 
 ## Security
 
-Authentication is mandatory and authenticated users have access to all systems and drivers within. They can't edit settings or change anything however by they can, by default, access all function defined in drivers. This is mostly via the websocket API.
+Authentication is mandatory and authenticated users have access to all systems and drivers within. They can't edit or see settings, can't list systems or change anything however they can, by default, access all functions defined in drivers if they know the system id. This is mostly via the websocket API, most restful APIs are out of bounds to a regular user.
 
 A global callback can be defined to check if a user should be able to access a system:
 
