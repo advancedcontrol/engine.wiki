@@ -23,7 +23,8 @@ Each request should either set the `on_receive` callback option or provide a blo
 # Example usage:
 
 def query_position
-    # Get request will look like: http://domain.or.ip/api/status_of?coordinates=detailed
+    # Get request will look like:
+    # http://domain.or.ip/api/status_of?coordinates=detailed
     get('/api/status_of', {
         query: {
             coordinates: :detailed
@@ -36,7 +37,8 @@ def query_position
 end
 
 def check_response(data)
-    # Check response status (might have been 500 or 404, depends on what you are expecting)
+    # Check response status
+    # (might have been 500 or 404, depends on what you are expecting)
     if data.status == 200
         begin
             # We're assuming a JSON response and we are passing that data
