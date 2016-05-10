@@ -67,4 +67,62 @@ end
 | headers | All | `headers: {Name: 'value'}` | Some headers are transformed further. See bellow |
 | file | Put, Post | `file: 'path/to/file.ext'` | Will send the file as the body |
 | keepalive | All | `keepalive: false` | Will close the connection once the request has completed |
-|  |  |  |  |
+| ntlm | All | `ntlm: {user: 'u', password: 'p', domain: 'd'}` | Will perform a request with an endpoint that requires NTLM auth |
+| digest | All | `digest: {user: 'u', password: 'p', domain: 'd'}` | Will perform a request with an endpoint that requires digest auth |
+
+NOTE:: Both NTLM and Digest auth are challenge response protocols and won't work with HTTP1.0 or keepalive false
+
+### Basic Authentication
+
+Basic auth is supported natively along with NTLM and digest authentication techniques.
+All that is required is to set the `authorization` header like so:
+
+```ruby
+options = {
+    headers: {
+        authorization: [username, password]
+    }
+}
+```
+
+For more advanced methods of authentication see [[Utilities and Helpers]]
+
+
+## Handling a Response
+
+The response object is passed to your received block and looks like this:
+
+```ruby
+
+get '/' do |data|
+    # Response body as a string
+    data.body
+
+    # HTTP version the server is using (a string)
+    data.http_version
+
+    # The status code returned as an integer
+    data.status
+
+    # Was the connection kept alive for possible further requests
+    data.keep_alive
+
+    # What cookies have been stored at this path (as a Hash)
+    data.cookies
+    data.cookies['user_id']
+
+    # The data object itself is a hash of all the headers
+    data['Content-Type'] # => 'text/html'
+end
+
+```
+
+
+
+## Cookies
+
+Cookies are handled in the background in the same way a browser would handle cookies.
+
+There is a helper method that can be used to clear cookies: `clear_cookies`
+
+You can set cookies by setting the `cookie` header field. Supports both stings and hashes.
