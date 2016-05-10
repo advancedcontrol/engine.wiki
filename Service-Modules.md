@@ -59,3 +59,12 @@ end
 ```
 
 ### Request Options
+
+| Option | Example | Effect |
+| :--- | :--- | :--- |
+|  |  |  |
+|  |  |  |
+|  |  |  |
+|  |  |  |
+|  |  |  |
+|  |  |  |
