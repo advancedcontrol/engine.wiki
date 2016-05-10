@@ -44,7 +44,7 @@ def check_response(data)
         begin
             # We're assuming a JSON response and we are passing that data
             # back to the calling function and assuming success at this point
-            yield ::JSON.parse(data.body)
+            yield ::JSON.parse(data.body) if block_given?
             return :success
         rescue => e
             logger.print_error e
@@ -59,4 +59,3 @@ end
 ```
 
 ### Request Options
-
