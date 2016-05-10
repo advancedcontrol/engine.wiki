@@ -44,6 +44,11 @@ If you want to communicate with a driver in another system you need to know the 
 * By Name: `lookup_system('Ant Building - Room 213')[:Display]` (not recommended as it is slower and the name can be changed)
 
 
+### Watching Status Variables
+
+TODO:: You can subscribe to status variable updates, to local and remote changes.
+
+
 ## Logging
 
 The `logger` is automatically mixed into all driver classes and has the usual logger levels:
