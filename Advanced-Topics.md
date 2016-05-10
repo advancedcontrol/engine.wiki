@@ -81,7 +81,7 @@ Authentication is mandatory and authenticated users have access to all systems a
 
 A global callback can be defined to check if a user should be able to access a system:
 
-In a Rails [initialiser](http://guides.rubyonrails.org/configuring.html#using-initializer-files):
+In a [Rails initialiser](http://guides.rubyonrails.org/configuring.html#using-initializer-files):
 ```ruby
 # Returning true means access should be granted
 Rails.application.config.orchestrator.check_access = proc { |system_id, user|
@@ -94,7 +94,7 @@ Rails.application.config.orchestrator.check_access = proc { |system_id, user|
 }
 ```
 
-All drivers have a helper method for accessing the user details:
+All drivers have a helper method for accessing the user details so you can manually manage permissions:
 
 ```ruby
 def some_method_in_driver
@@ -140,3 +140,5 @@ NOTE:: the current user is maintained across asynchronous function calls.
 i.e. `Browser (user: Bob) -> LogicModule.do_something_weird -> Display.reset_to_factory_new`
 
 If Bob is a regular user and the `reset_to_factory_new` function is protected then `reset_to_factory_new` will not be executed.
+
+Finally all system access is logged and saved for a few months to make it fairly easy to track down bad actors within an organisation.
