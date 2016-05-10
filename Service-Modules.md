@@ -125,4 +125,4 @@ Cookies are handled in the background in the same way a browser would handle coo
 
 There is a helper method that can be used to clear cookies: `clear_cookies`
 
-You can set cookies by setting the `cookie` header field. Supports both stings and hashes.
+You can set cookies by setting the `cookie` header field. Supports both strings and hashes.
