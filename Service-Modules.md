@@ -31,6 +31,7 @@ def query_position
         }
     }) do |data, resolve, command|
         check_response(data) do |resp|
+            # Update status (made available to interfaces)
             self[:position] = resp['coords']
         end
     end
