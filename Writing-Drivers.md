@@ -117,9 +117,7 @@ Before a status variable is changed it is compared with the previous value. If t
 If an existing value is modified, such as adding a new entry to an array or hash, this change will not be detected automatically (and you may want to perform multiple operations before transmitting this anyway). Once the update is complete, there are two ways to trigger a change:
 
 1. Duplicate the object and re-apply it `self[:status] = self[:status].dup`
-2. Force an update
-
-# TODO:: describe forced updates
+2. Force an update using `signal_status(:status)`
 
 
 ## Further Reading
