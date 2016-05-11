@@ -77,8 +77,11 @@ ref = system.subscribe(:Device, device_index, :status_variable) do |notification
     notification.status # => the name of the status variable
 end
 
-# Then to unsubscribe, just save the reference
+# Then to unsubscribe (you'll have to keep track of the subscription reference)
 unsubscribe(ref)
 ```
 
-Subscriptions can be made before a driver loads or even exists.
+Unsubscribe is done locally (not on the system proxy) as the subscription is stored locally.
+This is so it can be tracked and unsubscribed automatically when the module is stopped.
+
+NOTE:: Subscriptions can be made before a driver loads or even exists.
