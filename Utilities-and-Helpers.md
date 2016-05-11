@@ -109,3 +109,20 @@ class HttpClient
 end
 ```
 
+### Wake on Lan
+
+Wake on lan is available to drivers of all types
+
+```ruby
+# Supports any string with the correct number of hex digits
+#  as well as common formats (these are some examples)
+mac_address_string = '0x62f81d4b6f00'
+mac_address_string = '62:f8:1d:4b:6f:00'
+mac_address_string = '62-f8-1d-4b-6f-00'
+
+# Defaults to broadcast address `'255.255.255.255'`
+wake_device(mac_address_string)
+
+# You can define a VLan gateway for a directed broadcast (most common in enterprise)
+wake_device(mac_address_string, '192.168.3.1')
+```
