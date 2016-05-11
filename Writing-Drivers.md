@@ -129,3 +129,9 @@ If an existing value is modified, such as adding a new entry to an array or hash
 * [[Utilities and Helpers]]
 * [[Response Tokenisation]]
 * [[Advanced Topics]] - logging and security
+
+
+## Edge Cases
+
+* [[Devices connecting to engine]] - best practice for hosting services in drivers
+
