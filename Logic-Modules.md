@@ -50,13 +50,20 @@ If you want to communicate with a driver in another system you need to know the 
 * By Name: `lookup_system('Ant Building - Room 213')[:Display]` (not recommended as it is slower and the name can be changed)
 
 
-When the system is booting, it is probable that some modules will not have finished loading and any attempts to communicate with them will fail. If you need to communicate with other modules in the `on_load` callback there is a helper method:
+When the system is booting, it is probable that some other logic modules will not have finished loading and any attempts to communicate with them may fail. If you need to communicate with other logic modules in the `on_load` callback there is a helper method:
 
 ```ruby
 system.load_complete do
     # All modules are guaranteed to be loaded in this callback
 end
 ```
+
+This is only required for logic modules as the load order is:
+
+1. Device modules
+2. Service modules
+3. Logic modules
+4. Triggers
 
 
 ### Watching Status Variables
