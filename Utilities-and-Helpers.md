@@ -25,7 +25,7 @@ include ::Orchestrator::Transcoder
 
 | Helper | Type | Description |
 | :---         |     :---     |          :--- |
-| hex_to_byte(data) | returns binary string | accepts any string containing hex characters and supports common formatting such as `"0xDEADBEEF", "DEhADhBEhEFh", "De:ad:Be:ef", "DE-AD-BE-EF"` etc |
+| hex_to_byte(data) | returns binary string | accepts any string containing hex characters and supports common formatting such as `"0xDEADBEEF"`, `"DEhADhBEhEFh"`, `"De:ad:Be:ef"`, `"DE-AD-BE-EF"` etc |
 | byte_to_hex(data) | returns an ascii string | accepts binary strings or arrays of bytes |
 | str_to_array(data) | returns an array of bytes | accepts strings |
 | array_to_str(data) | returns a binary string | accepts array of bytes |
