@@ -128,7 +128,7 @@ If an existing value is modified, such as adding a new entry to an array or hash
 * [[Logic Modules]]
 * [[Utilities and Helpers]]
 * [[Response Tokenisation]]
-* [[Advanced Topics]] - logging and security
+* [[Logging and Security]]
 
 
 ## Edge Cases
