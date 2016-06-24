@@ -85,15 +85,17 @@ class HttpClient
     # Hook into HTTP request via middleware
     # All requests will be sent with OAuth
     # =====================================
-    def on_load
-        on_update
-    end
-    
     def on_update
+        connected
+    end
+
+    # This is called directly after on_load.
+    # Middleware is not available until connected
+    def connected
         @oauth = Protocols::OAuth.new({
             key:    setting(:consumer_key),
             secret: setting(:consumer_secret),
-            site:   remote_address  # service helper function
+            site:   remote_address
         })
         update_middleware
     end
