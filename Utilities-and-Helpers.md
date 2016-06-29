@@ -73,6 +73,37 @@ class TelnetClient
 end
 ```
 
+### KNX 
+
+Constructs [KNX standard](https://en.wikipedia.org/wiki/KNX_(standard)) datagrams that make it easy to communicate with devices on KNX networks.
+
+You'll need a gateway. I recommend one that supports TCP/IP such as [MDT Interfaces](http://www.mdt.de/EN_Interfaces.html)
+
+```ruby
+require 'protocols/knx'
+
+class KnxClient
+    def on_load
+        @knx = Protocols::Knx.new
+    end
+
+    def some_request
+        # You can also pass in options or modify the datagram before
+        # converting it to a binary string for transmission
+        send @knx.action('1/2/0', true).to_binary_s
+    end
+
+    protected
+
+    def received(data, resolve, command)
+        datagram = @knx.read data
+        # Once processed, the KNX object is formatted for humans
+        logger.debug { "KNX network sent #{datagram}" }
+        :success
+    end
+end
+```
+
 ### OAuth
 
 For secure delegated access to services that implement it see [wikipedia for details](https://en.wikipedia.org/wiki/OAuth)
