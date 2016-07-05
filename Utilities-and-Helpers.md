@@ -104,6 +104,8 @@ class KnxClient
 end
 ```
 
+We support [KNX BAOS devices](http://www.weinzierl.de/index.php/en/all-knx/knx-devices-en) devices
+
 ### OAuth
 
 For secure delegated access to services that implement it see [wikipedia for details](https://en.wikipedia.org/wiki/OAuth)
